@@ -1,4 +1,10 @@
 {
   "installCommand": "pnpm install --filter web...",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "buildCommand": "pnpm --filter @maat/agent build && pnpm build",
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

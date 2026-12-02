@@ -6,11 +6,16 @@
   "description": "Maat's claim agent: decisions, code checks and chain actions used by the API routes and the setup tool.",
   "exports": {
     ".": "./src/index.ts",
+    "./routes": {
+      "types": "./src/routes.ts",
+      "default": "./dist/routes.js"
+    },
     "./*": "./src/*.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --test --import tsx test/*.test.ts"
+    "test": "node --test --import tsx test/*.test.ts",
+    "build": "node scripts/bundle.mjs"
   },
   "dependencies": {
     "@cosmjs/stargate": "^0.39.0",
@@ -24,6 +29,7 @@
     "@types/node": "^22.7.5",
     "tsx": "^4.19.0",
     "typescript": "^5.6.3",
-    "@qorechain/pqc": "0.2.3"
+    "@qorechain/pqc": "0.2.3",
+    "esbuild": "0.28.2"
   }
 }

@@ -62,6 +62,7 @@ Serve the API routes on this machine, then the app:
 
 ```
 cd apps/web
+pnpm --filter @maat/agent build                 # bundles the agent code the API routes import (dist/routes.js)
 npx tsx --env-file=.env.agent api-local.ts     # http://127.0.0.1:8787/api
 pnpm dev                                        # http://localhost:5173 (forwards /api)
 ```
