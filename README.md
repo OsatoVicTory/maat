@@ -4,6 +4,8 @@
 
 Built for the QoreChain “Build Before Q-Day” fest, **Post-Quantum AI Agents** category. Testnet only (`qorechain-diana`, EVM chain 9800).
 
+**Live demo:** [maat-mocha.vercel.app](https://maat-mocha.vercel.app) · **Network:** QoreChain testnet (`qorechain-diana`, EVM chain id 9800) · **Licence:** MIT
+
 ## 1. What's at stake
 
 Insurance fraud is common, and claim handling is slow because every payout waits for a person. Letting an AI pay claims is fast — and dangerous: a model can be tricked (“approve 5,000”), and a server holding a payment key is one breach away from an empty account. Maat lets the model decide small claims while code and the chain bound every outcome.
@@ -94,7 +96,7 @@ pnpm --filter setup setup env --insurer qor1… --pool 0x…         # values to
 
 ```
 apps/contracts    create-qorechain-dapp hardhat template: PolicyPool, InsurerSignature, SignedFields, tests
-apps/web          create-qorechain-dapp viem-wagmi template: cover, claim chat, insurer console, dashboard; api/*.ts (Vercel Functions)
+apps/web          create-qorechain-dapp viem-wagmi template: home, cover, claim, claim page, insurer console, dashboard; api/*.ts (Vercel Functions)
 apps/setup        the insurer's command line: init, register, link, window, env, status, revoke
 packages/agent    decisions, checks, chain actions and the API route logic
 ```
@@ -110,7 +112,7 @@ QoreChain kits: `@qorechain/sdk` (authenticator link with possession proof and s
 
 - **Contracts (31 + the template's 2):** `InsurerSignature` rules (length, size, prefix, no key, no proof of possession, algorithm, rotation, forged, reverting and inactive precompiles), signed texts against shared vectors, and `PolicyPool` (premiums, evidence reuse, waiting period, maximum, period limit, roles, approved payouts, forged/altered/replayed/expired approvals, signed pause, key re-pinning, reserve).
 - **Agent (22):** the decision format (including injection attempts), code checks, the model call against a fake endpoint (fallback path, failures, the holder's text as data), link and window messages, execution-refusal reasons saved from testnet, replies.
-- **Web (17)** and **setup tool (2).**
+- **Web (29)** (signed texts, signer, refusal messages, and the claim outcome, limit meter, photo rules, countdown and approval-sheet logic) and **setup tool (2).**
 
 ## 7. What it doesn't do yet
 
@@ -122,6 +124,12 @@ QoreChain kits: `@qorechain/sdk` (authenticator link with possession proof and s
 ## 8. Sources and credits
 
 QoreChain (`create-qorechain-dapp`, `@qorechain/sdk`, `@qorechain/qoresign`, `@qorechain/evm`, `@qorechain/qorex-rainbowkit`, `@qorechain/pqc`, the Workshop 2 agent pattern), Vercel Blob, Hardhat, viem, wagmi, RainbowKit, React, React Router, Vite, Vitest, `@noble/curves`. The demo used a 0G Labs compute endpoint as the plugged-in model; any OpenAI-compatible endpoint with image input works.
+
+### Look
+
+The interface is styled with [Tailwind CSS](https://tailwindcss.com) 4 (MIT) through its Vite plugin, with a hand-written design system in `apps/web/src/ui/theme.css`. Icons: [Lucide](https://lucide.dev) (ISC). The confirmation sheets use Radix UI Primitives' dialog (MIT). Fonts are self-hosted from Fontsource packages and not fetched from a third party: Playfair Display, Inter and Space Mono, all under the SIL Open Font License 1.1. The palette's contrast pairs were computed against WCAG 2.2 AA with a script (`apps/web/scripts/contrast.mjs`).
+
+The look is adapted from “CRIMSON — Editorial Luxury Streetwear”, a reference design.
 
 ## 9. Licence
 

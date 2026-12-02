@@ -1,163 +1,207 @@
-:root {
-  --bg: #f7f6f2;
-  --fg: #1d1c1a;
-  --muted: #6b6860;
-  --line: #dedbd2;
-  --accent: #2f5d50;
-  --accent-fg: #ffffff;
-  --ok: #2c6e3f;
-  --bad: #9b2c2c;
-  --card: #ffffff;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: var(--fg);
-  background: var(--bg);
+@import "tailwindcss";
+
+/*
+ * Design tokens. Every colour pair used for text meets WCAG 2.2 AA (4.5:1,
+ * or 3:1 for large text); every line or bar that carries meaning meets 3:1.
+ * `crimson` (#df1b24) is for rules, large type and graphics only; small
+ * crimson text uses `crimson-text`, which passes 4.5:1 on paper and white.
+ */
+@theme {
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-ink: #111111;
+  --color-charcoal: #181818;
+  --color-paper: #f5f3ee;
+  --color-bone: #efece6;
+  --color-card: #ffffff;
+  --color-muted: #5b5852;
+  --color-hairline: rgb(17 17 17 / 0.12);
+  --color-rule: #8a867e;
+  --color-track: #e2ded6;
+
+  --color-crimson: #df1b24;
+  --color-crimson-text: #c0141c;
+  --color-crimson-light: #ff5a61;
+
+  --color-paid: #1d6b3c;
+  --color-paid-tint: #e4efe6;
+  --color-review: #8f4700;
+  --color-review-tint: #f6e9dc;
+  --color-refused: #b3121a;
+  --color-refused-tint: #f8e3e1;
+  --color-paused: #3d3b37;
+  --color-paused-tint: #e6e3dc;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161614;
-    --fg: #ecebe6;
-    --muted: #a3a09a;
-    --line: #34332f;
-    --accent: #7fbfa9;
-    --accent-fg: #10201b;
-    --ok: #8fd3a4;
-    --bad: #f0a0a0;
-    --card: #1f1f1c;
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    font-family: var(--font-sans);
+  }
+  body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-crimson);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-crimson);
+    outline-offset: 2px;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-body {
-  margin: 0;
-  background: var(--bg);
+@utility shell {
+  @apply mx-auto w-full max-w-[1200px] px-4 sm:px-8;
+}
+@utility eyebrow {
+  @apply font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-muted;
+}
+@utility eyebrow-accent {
+  @apply font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-crimson-text;
+}
+@utility display {
+  @apply font-serif font-black tracking-[-0.02em] leading-[0.98];
+}
+@utility title-page {
+  @apply font-serif text-[2rem] font-black leading-[1.05] tracking-[-0.01em] sm:text-[2.75rem];
+}
+@utility title-section {
+  @apply font-serif text-[1.6rem] font-extrabold leading-[1.1] sm:text-[2.1rem];
+}
+@utility title-card {
+  @apply font-serif text-[1.2rem] font-bold leading-snug;
+}
+@utility card {
+  @apply border border-ink/15 bg-card;
+}
+@utility card-pad {
+  @apply p-5 sm:p-6;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 border px-5 py-2.5 font-mono text-[12px] font-bold uppercase tracking-[0.14em] transition-colors duration-150 disabled:cursor-not-allowed;
+}
+@utility btn-primary {
+  @apply btn border-ink bg-ink text-paper hover:border-crimson-text hover:bg-crimson-text disabled:border-rule disabled:bg-bone disabled:text-muted disabled:hover:bg-bone;
+}
+@utility btn-secondary {
+  @apply btn border-ink bg-transparent text-ink hover:bg-ink hover:text-paper disabled:border-rule disabled:text-muted disabled:hover:bg-transparent;
+}
+@utility btn-danger {
+  @apply btn border-refused bg-refused text-card hover:bg-ink hover:border-ink disabled:border-rule disabled:bg-bone disabled:text-muted;
+}
+@utility link {
+  @apply font-mono text-[12px] font-bold uppercase tracking-[0.14em] text-ink underline decoration-crimson decoration-2 underline-offset-[6px] hover:text-crimson-text;
+}
+@utility field-label {
+  @apply mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink;
+}
+@utility field {
+  @apply block w-full border border-rule bg-card px-3 py-2.5 text-[16px] text-ink placeholder:text-muted focus:border-ink;
+}
+@utility double-rule {
+  border-top: 4px solid var(--color-crimson);
+  border-bottom: 1.5px solid var(--color-crimson);
+  padding-top: 3px;
+  height: 0;
+  box-sizing: content-box;
+}
+@utility ruler {
+  height: 12px;
+  background-image:
+    repeating-linear-gradient(to right, rgb(17 17 17 / 0.28) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(to right, rgb(17 17 17 / 0.55) 0 1px, transparent 1px 60px);
+  background-size:
+    100% 6px,
+    100% 12px;
+  background-position: bottom, bottom;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid rgb(17 17 17 / 0.16);
+}
+@utility grid-paper {
+  background-image:
+    linear-gradient(45deg, rgb(17 17 17 / 0.025) 25%, transparent 25%),
+    linear-gradient(-45deg, rgb(17 17 17 / 0.025) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgb(17 17 17 / 0.025) 75%),
+    linear-gradient(-45deg, transparent 75%, rgb(17 17 17 / 0.025) 75%);
+  background-size: 48px 48px;
+  background-position:
+    0 0,
+    0 24px,
+    24px -24px,
+    -24px 0;
+}
+@utility hatch-refused {
+  background-image: repeating-linear-gradient(-45deg, var(--color-refused) 0 3px, transparent 3px 7px);
+}
+@utility hatch-off {
+  background-image: repeating-linear-gradient(-45deg, var(--color-rule) 0 2px, transparent 2px 7px);
+}
+@utility skeleton {
+  @apply bg-track;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
 }
 
-main {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 16px;
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
 }
 
-header.top {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-header.top nav a {
-  margin-right: 16px;
-  color: var(--fg);
-  text-decoration: none;
+@keyframes dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(143 71 0 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(143 71 0 / 0);
+  }
 }
 
-header.top nav a.active {
-  color: var(--accent);
-  font-weight: 600;
+.step-in {
+  animation: step-in 180ms var(--ease-out-soft) both;
+}
+.dot-pulse {
+  animation: dot-pulse 1.6s ease-out infinite;
+}
+.meter-bar {
+  transition: width 300ms var(--ease-out-soft);
 }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 16px;
-  margin: 12px 0;
-}
-
-.muted {
-  color: var(--muted);
-}
-
-button,
-.button {
-  background: var(--accent);
-  color: var(--accent-fg);
-  border: 0;
-  border-radius: 6px;
-  padding: 8px 14px;
-  font: inherit;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-button.secondary {
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-}
-
-input,
-textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--card);
-  color: var(--fg);
-  font: inherit;
-}
-
-label {
-  display: block;
-  margin: 10px 0 4px;
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.bar {
-  height: 8px;
-  background: var(--line);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.bar > span {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-}
-
-.notice {
-  padding: 10px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-}
-
-.notice-success {
-  border-color: var(--ok);
-  color: var(--ok);
-}
-
-.notice-error {
-  border-color: var(--bad);
-  color: var(--bad);
-}
-
-code.address {
-  word-break: break-all;
-  font-size: 0.9em;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-td,
-th {
-  text-align: left;
-  padding: 6px 4px;
-  border-bottom: 1px solid var(--line);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
