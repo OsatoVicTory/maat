@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+coverage/
+artifacts/
+cache/
+typechain-types/
+.vercel/
+*.log
+.DS_Store
+Thumbs.db
+
+# local spikes, harnesses, the setup tool's secrets file and the local photo store
+spikes/
+.maat-agent-secrets.json
+*.maat-secrets.json
