@@ -1,0 +1,29 @@
+{
+  "name": "@maat/agent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Maat's claim agent: decisions, code checks and chain actions used by the API routes and the setup tool.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --import tsx test/*.test.ts"
+  },
+  "dependencies": {
+    "@cosmjs/stargate": "^0.39.0",
+    "@noble/curves": "1.9.7",
+    "@qorechain/qoresign": "0.2.0",
+    "@qorechain/sdk": "0.14.0",
+    "viem": "~2.53.1",
+    "@vercel/blob": "2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3",
+    "@qorechain/pqc": "0.2.3"
+  }
+}
