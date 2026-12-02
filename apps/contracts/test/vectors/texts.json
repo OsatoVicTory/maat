@@ -1,0 +1,53 @@
+{
+  "description": "Signed texts: insurer approval, pause, holder session",
+  "approve": [
+    {
+      "chainId": "9800",
+      "pool": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "claimId": "1",
+      "amount": "5000000000000000000",
+      "holder": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "nonce": "1",
+      "expiry": "1764633600",
+      "text": "maat-v1|approve|9800|0x5fbdb2315678afecb367f032d93f642f64180aa3|1|5000000000000000000|0x70997970c51812dc3a010c7d01b50e0d17dc79c8|1|1764633600"
+    },
+    {
+      "chainId": "31337",
+      "pool": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "claimId": "123456",
+      "amount": "1",
+      "holder": "0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF",
+      "nonce": "340282366920938463463374607431768211455",
+      "expiry": "0",
+      "text": "maat-v1|approve|31337|0xe7f1725e7734ce288f8367e1bb143e90bb3f0512|123456|1|0xffffffffffffffffffffffffffffffffffffffff|340282366920938463463374607431768211455|0"
+    }
+  ],
+  "pause": [
+    {
+      "chainId": "9800",
+      "pool": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "paused": "true",
+      "nonce": "2",
+      "expiry": "1764633600",
+      "text": "maat-v1|pause|9800|0x5fbdb2315678afecb367f032d93f642f64180aa3|true|2|1764633600"
+    },
+    {
+      "chainId": "9800",
+      "pool": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "paused": "false",
+      "nonce": "3",
+      "expiry": "1764633600",
+      "text": "maat-v1|pause|9800|0x5fbdb2315678afecb367f032d93f642f64180aa3|false|3|1764633600"
+    }
+  ],
+  "session": [
+    {
+      "chainId": "9800",
+      "pool": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "holder": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "nonce": "4",
+      "expiry": "1764633600",
+      "text": "maat-v1|session|9800|0x5fbdb2315678afecb367f032d93f642f64180aa3|0x70997970c51812dc3a010c7d01b50e0d17dc79c8|4|1764633600"
+    }
+  ]
+}
